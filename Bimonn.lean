@@ -12,3 +12,5 @@ import Bimonn.Reparametrization
 import Bimonn.DualityHypothesis
 import Bimonn.Local
 import Bimonn.Layers
+import Bimonn.Gradients
+import Bimonn.Projection
