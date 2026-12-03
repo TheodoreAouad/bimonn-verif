@@ -36,21 +36,29 @@ BiSE neuron), then chapter 5 (binarization).
 | Cor. 4.2 | Almost binary output, commutation with the threshold | `almostBinary_bise`, `binarize_bise`, `binarize_bise_of_neg` | `BiSE.lean` |
 | Prop. 4.9 | BiSE duality: `χ₁(1 - I) = 1 - χ₂(I)` | `bise_one_sub` | `BiSE.lean` |
 | Def. 4.6 | Self-dual losses (MSE, BCE); the derivative of a smooth threshold is even | `SelfDualLoss`, `selfDualLoss_mse`, `selfDualLoss_bce`, `SmoothThreshold.deriv_neg`, `loss_dual_scenario` | `DualityHypothesis.lean` |
+| Sec. 4.2.3 and 4.4 | Derivatives of the BiSE output (bias, scaling factor, one weight); loss of the dual training scenario; opposite bias gradients at the neutral bias | `hasDerivAt_bise_bias`, `hasDerivAt_bise_scale`, `hasDerivAt_bise_weight`, `datasetLoss_dual`, `deriv_datasetLoss_dual_bias_half` | `Gradients.lean` |
+| Def. 4.5 | Duality hypothesis for gradient descent: mirrored runs of the dual BiSE stay mirrored | `gd_mirror`, `gd_mirror_half`, `datasetLoss_dual_normalized`, `deriv_datasetLoss_dual_normalized_weights` | `Gradients.lean` |
 | Def. 4.7, Prop. 4.10, Rem. 4.8 | Dual BiSE and its duality | `dualBise`, `dualBise_one_sub`, `bias_lt_half_of_activated_dil_of_sum_eq` | `Reparametrization.lean` |
 | Def. 4.9 | Positive reparametrization (softplus) | `softplus`, `posWeights_pos` | `Reparametrization.lean` |
 | Prop. 4.11 | Bias above the sum of the weights: output below 1/2; bias below the smallest weight: dilation by the whole support (statement corrected) | `bise_lt_half_of_sum_lt`, `half_lt_bise_of_lt_inf`, `binarize_bise_indicator_of_lt_inf` | `Reparametrization.lean` |
 | Prop. 4.12, Def. 4.11 | Range of an activated bias (statement corrected); clipped bias | `bias_lt_sum_of_activated`, `inf_le_bias_of_activated_dil`, `inf_le_bias_of_activated_ero`, `clampBias`, `not_activated_full_dilation_of_inf_le` | `Reparametrization.lean` |
+| Def. 4.10, Alg. PR | Projection on `C_b`, inverse softplus, the projection step; `C_b` is not symmetric under the duality | `clamp`, `abs_sub_clamp_le`, `softplusInv`, `prStep`, `softplus_prStep_mem`, `dual_prUpper_lt_prLower`, `not_activated_full_dilation_prStep` | `Projection.lean` |
 | Prop. 4.13 | Union and intersection as thresholded sums of indicators | `iUnion_eq_sum_indicator`, `iInter_eq_sum_indicator` | `Layers.lean` |
 | Def. 4.13 | Layer Intersection Union (LUI): equivalence, almost binary output | `lui`, `lui_equiv_strict`, `almostBinary_lui`, `binarize_lui`, `binarize_lui_of_neg` | `Layers.lean` |
 | Prop. 4.14 | A LUI is a BiSE along the channel axis | `lui_eq_bise` | `Layers.lean` |
 | Def. 4.16, Prop. 4.15 | BiSE layer (BiSEL): almost binary output with an explicit parameter, morphological reading | `Bisel`, `Bisel.Activated`, `Bisel.Activated.almostBinary_apply`, `Bisel.Activated.binarize_apply` | `Layers.lean` |
 | Def. 4.17, Prop. 4.16 | Network (BiMoNN): almost binary output through the layers | `bimonn`, `MapsAB`, `mapsAB_bimonn` | `Layers.lean` |
 
+| Sec. 4.5 | Initialization: algebra of the chosen mean and variance, positive initial weights, `K = 2 ξ⁻¹(h)`, expectation 1/2 for a symmetric law, limit of the dual initialization (strong law of large numbers) | `initMean_bounds`, `initVar_pos`, `sqrt_three_initVar_lt`, `initMean_initScale_mul`, `integral_smoothThreshold_of_symmetric`, `dual_init_ae` | `Initialization.lean` |
+
 All of the above is proved: no `sorry`, and only the three standard axioms of Lean
 (`propext`, `Classical.choice`, `Quot.sound`).
 
-Not formalized yet: the gradient computations of the duality hypothesis (section 4.2.3), the
-projection algorithm of the projected reparametrization, the initialization, and chapter 5.
+Chapter 4 is covered. What is left out of it, on purpose: the variance recurrence of the
+initialization (it relies on a piecewise linear approximation of the threshold and on
+independence assumptions), a proof that the classical BiSE fails the duality hypothesis (only the
+structural identity `datasetLoss_dual` is proved), and optimizers other than plain gradient
+descent. Chapter 5 is not started.
 
 ## Modelling choices
 
@@ -110,7 +118,10 @@ amend the manuscript accordingly is under review by the author.
 | `Bimonn/BiSE.lean` | Smooth thresholding functions, the BiSE neuron, Corollary 4.2, Proposition 4.9. |
 | `Bimonn/Reparametrization.lean` | Positive, projected and dual reparametrizations; Propositions 4.10 to 4.12. |
 | `Bimonn/DualityHypothesis.lean` | Self-dual losses and the dual training scenario. |
+| `Bimonn/Gradients.lean` | Derivatives of the BiSE output, dual training scenario, duality hypothesis for gradient descent. |
+| `Bimonn/Projection.lean` | The projection step of the projected reparametrization. |
 | `Bimonn/Layers.lean` | LUI, BiSEL and BiMoNN; Propositions 4.13 to 4.16. |
+| `Bimonn/Initialization.lean` | The exact part of the initialization section. |
 | `Bimonn/NormalizedTanh.lean` | The normalized hyperbolic tangent is a smooth thresholding function. |
 | `Bimonn/Errata.lean` | Machine-checked counterexamples to details of the manuscript. |
 
