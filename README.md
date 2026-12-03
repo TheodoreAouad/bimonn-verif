@@ -8,11 +8,111 @@ The goal is to state and machine-check the results of chapter 4 (equivalence bet
 thresholded convolutions and binary dilations and erosions, almost binary images, the
 BiSE neuron), then chapter 5 (binarization).
 
+## Status
+
+| Manuscript | Statement | Lean | File |
+|---|---|---|---|
+| Def. 2.3 | Convolution `I ⋆ W` | `conv` | `Morphology.lean` |
+| Def. 2.11 | Binary dilation and erosion | `dilation`, `erosion`, `dilation_eq_add`, `erosion_eq_compl_dilation_compl` | `Morphology.lean` |
+| Prop. 2.4 | `X ⊕ S = (𝟙_X ⋆ 𝟙_S ≥ 1)`, `X ⊖ S = (𝟙_X ⋆ 𝟙_S ≥ \|S\|)` | `dilation_eq_conv_indicator`, `erosion_eq_conv_indicator` | `Binary.lean` |
+| Prop. 4.1 | Equivalence for binary images, nonnegative weights | `binary_dilation_equiv_of_nonneg`, `binary_erosion_equiv_of_nonneg` | `Binary.lean` |
+| Prop. 4.2 | Equivalence for binary images, real weights | `binary_dilation_equiv`, `binary_erosion_equiv` | `Binary.lean` |
+| Def. 4.1 | Almost binary images, `X_I` | `AlmostBinary`, `binarize` | `AlmostBinary.lean` |
+| Rem. 4.1, 4.2 | Binary images are almost binary; monotonicity in `α` | `almostBinary_indicator`, `AlmostBinary.mono` | `AlmostBinary.lean` |
+| Thm. 4.1 | Bounds `L⊕`, `U⊕`, `L⊖`, `U⊖` | `lowerDil`, `upperDil`, `lowerEro`, `upperEro`, `lower`, `upper` | `Bounds.lean` |
+| Lemma 4.1 | Local form of Theorem 4.1 (one pixel, the vector of values seen by the kernel) | `local_equiv_strict`, `local_equiv_large` | `Local.lean` |
+| Thm. 4.1 | Almost binary morphological equivalence, strict threshold | `morpho_equiv_strict` (`dilation_equiv_strict`, `erosion_equiv_strict`) | `Equivalence.lean` |
+| Thm. 4.1 | Same, large threshold | `morpho_equiv_large` (`dilation_equiv_large`, `erosion_equiv_large`) | `Equivalence.lean` |
+| Thm. 4.1 | Activated weights are positive on `S`, activated bias is nonnegative | `weights_pos_of_activated`, `bias_nonneg_of_activated`, `bias_pos_of_activated` | `Bounds.lean` |
+| Prop. 4.3 | Activation for `α₁` gives activation for `α₂ ≥ α₁` (direction corrected) | `activated_of_le` | `Equivalence.lean` |
+| Prop. 4.4 | Unicity of activation | `apply_eq_of_activated`, `unicity_of_activated` | `Activation.lean` |
+| Prop. 4.5 | Bias below (dilation) or above (erosion) half the sum of the weights | `bias_lt_half_sum_of_activated_dil`, `half_sum_le_bias_of_activated_ero` | `Activation.lean` |
+| Prop. 4.6, Cor. 4.3 | Duality of the activation | `activated_dil_iff_activated_ero`, `forall_dilation_iff_forall_erosion` | `Activation.lean` |
+| Prop. 4.7 | The thresholded convolution only depends on the binary image | `thresholded_conv_eq_of_binarize_eq` | `Activation.lean` |
+| Cor. 4.1 | The two thresholded convolutions are dual (large threshold on the dual side) | `thresholded_conv_dual` | `Activation.lean` |
+| Prop. 4.8, Rem. 4.6 | Activated weights exist iff `α > (\|S\| - 1) / (2 (\|S\| + 1))` (strict) | `exists_activated_iff`, `exists_activated_half` | `Activation.lean` |
+| Def. 4.2 | Smooth thresholding function | `SmoothThreshold`, `normalizedTanh` | `BiSE.lean`, `NormalizedTanh.lean` |
+| Def. 4.3 | BiSE neuron | `bise` | `BiSE.lean` |
+| Cor. 4.2 | Almost binary output, commutation with the threshold | `almostBinary_bise`, `binarize_bise`, `binarize_bise_of_neg` | `BiSE.lean` |
+| Prop. 4.9 | BiSE duality: `χ₁(1 - I) = 1 - χ₂(I)` | `bise_one_sub` | `BiSE.lean` |
+| Def. 4.6 | Self-dual losses (MSE, BCE); the derivative of a smooth threshold is even | `SelfDualLoss`, `selfDualLoss_mse`, `selfDualLoss_bce`, `SmoothThreshold.deriv_neg`, `loss_dual_scenario` | `DualityHypothesis.lean` |
+| Def. 4.7, Prop. 4.10, Rem. 4.8 | Dual BiSE and its duality | `dualBise`, `dualBise_one_sub`, `bias_lt_half_of_activated_dil_of_sum_eq` | `Reparametrization.lean` |
+| Def. 4.9 | Positive reparametrization (softplus) | `softplus`, `posWeights_pos` | `Reparametrization.lean` |
+| Prop. 4.11 | Bias above the sum of the weights: output below 1/2; bias below the smallest weight: dilation by the whole support (statement corrected) | `bise_lt_half_of_sum_lt`, `half_lt_bise_of_lt_inf`, `binarize_bise_indicator_of_lt_inf` | `Reparametrization.lean` |
+| Prop. 4.12, Def. 4.11 | Range of an activated bias (statement corrected); clipped bias | `bias_lt_sum_of_activated`, `inf_le_bias_of_activated_dil`, `inf_le_bias_of_activated_ero`, `clampBias`, `not_activated_full_dilation_of_inf_le` | `Reparametrization.lean` |
+| Prop. 4.13 | Union and intersection as thresholded sums of indicators | `iUnion_eq_sum_indicator`, `iInter_eq_sum_indicator` | `Layers.lean` |
+| Def. 4.13 | Layer Intersection Union (LUI): equivalence, almost binary output | `lui`, `lui_equiv_strict`, `almostBinary_lui`, `binarize_lui`, `binarize_lui_of_neg` | `Layers.lean` |
+| Prop. 4.14 | A LUI is a BiSE along the channel axis | `lui_eq_bise` | `Layers.lean` |
+| Def. 4.16, Prop. 4.15 | BiSE layer (BiSEL): almost binary output with an explicit parameter, morphological reading | `Bisel`, `Bisel.Activated`, `Bisel.Activated.almostBinary_apply`, `Bisel.Activated.binarize_apply` | `Layers.lean` |
+| Def. 4.17, Prop. 4.16 | Network (BiMoNN): almost binary output through the layers | `bimonn`, `MapsAB`, `mapsAB_bimonn` | `Layers.lean` |
+
+All of the above is proved: no `sorry`, and only the three standard axioms of Lean
+(`propext`, `Classical.choice`, `Quot.sound`).
+
+Not formalized yet: the gradient computations of the duality hypothesis (section 4.2.3), the
+projection algorithm of the projected reparametrization, the initialization, and chapter 5.
+
+## Modelling choices
+
+* The pixel grid is any additive commutative group `G` (`ℤ ^ d` in the manuscript).
+* Images are functions `G → ℝ` on the **whole** grid: there is no border and no padding.
+  With a finite image support and zero padding, the statements need care near the border
+  (a to-do note in the LaTeX source of the proof of Proposition 2.4 says so).
+* The weights are a function `W : G → ℝ` with a finite support `Ω : Finset G`; the
+  structuring element is a nonempty `S ⊆ Ω`.
+* `[w]₊ = max w 0` and `[w]₋ = min w 0`.
+* A smooth thresholding function is strictly increasing (with a function that is flat around
+  `0`, Corollary 4.2 fails). Almost everywhere differentiability is not needed so far.
+
+## Differences with the manuscript found while formalizing
+
+The Lean statements below are machine-checked (counterexamples in `Bimonn/Errata.lean`). How to
+amend the manuscript accordingly is under review by the author.
+
+* Equation (4.31): the closed form printed for `U⊖` is not `∑ W - L⊕` when `α < 1/2`. The
+  correct closed form is `(1/2 + α) ∑_{s ∈ S} [W s]₊ + ∑_{k ∈ Ω} [W k]₋` (`upperEro_eq`).
+  Counterexample: `upperEro_printed_closed_form_wrong`.
+* Theorem 4.1, "`b > 0`": for `α = 1/2` the bias `0` can be activated (`zero_bias_activated`).
+  The bias is nonnegative in general, and positive when `α < 1/2`.
+* Proposition 4.3 is stated in the wrong direction: for `α₁ ≤ α₂`, activation for `α₁`
+  implies activation for `α₂` (`activated_of_le`), not the converse
+  (`activation_not_antitone`).
+* Corollary 4.1: the dual of the thresholded convolution `I ⋆ W > b` is `I ⋆ W ≥ ∑ W - b`,
+  with a large threshold. With a strict threshold, as printed, the result depends on the
+  almost binary representative at the boundary `b = L⊕`
+  (`strict_dual_threshold_depends_on_representative`).
+* Proposition 4.8: the inequality is strict (`exists_activated_iff`), and the set (4.37),
+  written with two large inequalities, always contains the zero weights
+  (`zero_weights_closed_bounds`).
+* Proposition 4.11: the two conclusions are swapped. A bias above the sum of the weights gives
+  an output below 1/2 everywhere; a bias `0 ≤ b` below the smallest weight gives the dilation
+  by the whole support, not a constant (`binarize_bise_indicator_of_lt_inf`).
+* Proposition 4.12: an activated bias can be below the smallest weight, for a dilation by the
+  whole support (`activated_full_dilation_bias_lt_min`). Consequence: with a bias kept above
+  the smallest weight (projected reparametrizations), the dilation by the whole support is
+  never activated (`not_activated_full_dilation_of_inf_le`).
+* Corollary 4.2: the commutation `(χ(I) > 1/2) = X_I ⋄ S` needs `L⋄ ≤ b < U⋄` when `p > 0`
+  and `L⋄ < b ≤ U⋄` when `p < 0` (then it gives the complement). The output is almost binary
+  with a positive parameter when `L⋄ < b < U⋄`.
+
 ## Layout
 
 | File | Content |
 |---|---|
-| `Bimonn/FirstSteps.lean` | Three warm-up statements, including the monotonicity of the sum of nonnegative weights (the argument behind Proposition 4.1). |
+| `Bimonn/FirstSteps.lean` | Three warm-up statements. |
+| `Bimonn/Morphology.lean` | Convolution, dilation, erosion, duality. |
+| `Bimonn/AlmostBinary.lean` | Almost binary images, associated binary image, indicator images. |
+| `Bimonn/Bounds.lean` | The four activation bounds and their consequences on weights and bias. |
+| `Bimonn/Local.lean` | Local form of Theorem 4.1 (Lemma 4.1), without any group structure. |
+| `Bimonn/Equivalence.lean` | Theorem 4.1. |
+| `Bimonn/Binary.lean` | Propositions 2.4, 4.1 and 4.2 as corollaries of Theorem 4.1 at `α = 1/2`. |
+| `Bimonn/Activation.lean` | Properties of the activation inequalities: Propositions 4.4 to 4.8, Corollary 4.1. |
+| `Bimonn/BiSE.lean` | Smooth thresholding functions, the BiSE neuron, Corollary 4.2, Proposition 4.9. |
+| `Bimonn/Reparametrization.lean` | Positive, projected and dual reparametrizations; Propositions 4.10 to 4.12. |
+| `Bimonn/DualityHypothesis.lean` | Self-dual losses and the dual training scenario. |
+| `Bimonn/Layers.lean` | LUI, BiSEL and BiMoNN; Propositions 4.13 to 4.16. |
+| `Bimonn/NormalizedTanh.lean` | The normalized hyperbolic tangent is a smooth thresholding function. |
+| `Bimonn/Errata.lean` | Machine-checked counterexamples to details of the manuscript. |
 
 ## Build
 
