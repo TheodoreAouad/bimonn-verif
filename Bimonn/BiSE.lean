@@ -23,10 +23,10 @@ Structuring Element neuron (Definition 4.3) and its almost binary output (Coroll
   explicit parameter `outputParam`.
 * `bise_one_sub`: Proposition 4.9 (BiSE duality).
 
-## Differences with the manuscript
+## Modelling notes
 
-* "Increasing" in Definition 4.2 is read as strictly increasing: with a threshold function
-  that is flat around `0`, Corollary 4.2 fails.
+* "Increasing" in Definition 4.2 means strictly increasing (the weak notion is called
+  non-decreasing): with a threshold function that is flat around `0`, Corollary 4.2 fails.
 * Almost everywhere differentiability is not part of the structure: no statement here needs it.
 * The reparametrization functions are left out: `W` and `b` stand for `𝒲(θ)` and `ℬ(β)`.
 -/

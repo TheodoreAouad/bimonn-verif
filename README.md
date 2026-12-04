@@ -69,8 +69,9 @@ descent. Chapter 5 is not started.
 * The weights are a function `W : G → ℝ` with a finite support `Ω : Finset G`; the
   structuring element is a nonempty `S ⊆ Ω`.
 * `[w]₊ = max w 0` and `[w]₋ = min w 0`.
-* A smooth thresholding function is strictly increasing (with a function that is flat around
-  `0`, Corollary 4.2 fails). Almost everywhere differentiability is not needed so far.
+* A smooth thresholding function is strictly increasing, as in Definition 4.2, where
+  "increasing" is meant strictly (with a function that is flat around `0`, Corollary 4.2
+  fails). Almost everywhere differentiability is not needed so far.
 
 ## Differences with the manuscript found while formalizing
 
