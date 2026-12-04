@@ -21,6 +21,12 @@ BiSE (Definition 4.7, Proposition 4.10, Remark 4.8).
 Proposition 4.12 as printed fails for a dilation by the whole support
 (see `Bimonn.activated_full_dilation_bias_lt_min`); here the lower bound is proved for
 `S ≠ Ω` (dilation) and for `2 ≤ Ω.card` (erosion).
+
+The last section proves the proposition added to the corrected manuscript (December 2026):
+the bounds of an activated bias in every case (`0 ≤ b ≤ ∑ W`; `min W ≤ b ≤ ∑ W - min W` when
+`S ≠ Ω`; the bounds of the dilation and of the erosion by the whole support), and the symmetric
+interval `[min W / 2, ∑ W - min W / 2]`, which meets every nonempty activation interval
+(`exists_activated_dil_mem_symInterval`, `exists_activated_ero_mem_symInterval`).
 -/
 
 @[expose] public section
@@ -257,5 +263,170 @@ theorem half_le_bias_of_activated_ero_of_sum_eq {α : ℝ} (hα : 0 < α) (hα' 
   have h := half_sum_le_bias_of_activated_ero hα hα' hSΩ hS hcard hL hU
   rw [hK] at h
   linarith
+
+/-! ## General bounds of an activated bias, and the symmetric interval -/
+
+omit [AddCommGroup G] [DecidableEq G] in
+private lemma sum_min_zero_of_nonneg {W : G → ℝ} {Ω : Finset G} (hW : ∀ k ∈ Ω, 0 ≤ W k) :
+    ∑ k ∈ Ω, min (W k) 0 = 0 :=
+  Finset.sum_eq_zero fun k hk => min_eq_right (hW k hk)
+
+omit [AddCommGroup G] [DecidableEq G] in
+private lemma sum_max_zero_of_nonneg {W : G → ℝ} {Ω : Finset G} (hW : ∀ k ∈ Ω, 0 ≤ W k) :
+    ∑ k ∈ Ω, max (W k) 0 = ∑ k ∈ Ω, W k :=
+  Finset.sum_congr rfl fun k hk => max_eq_left (hW k hk)
+
+omit [AddCommGroup G] [DecidableEq G] in
+private lemma upperDil_of_nonneg {W : G → ℝ} {Ω S : Finset G} (hW : ∀ k ∈ Ω, 0 ≤ W k)
+    (hS : S.Nonempty) (α : ℝ) : upperDil W Ω S hS α = (1 / 2 + α) * S.inf' hS W := by
+  unfold upperDil
+  rw [sum_min_zero_of_nonneg hW, add_zero]
+
+omit [AddCommGroup G] in
+private lemma lowerDil_of_nonneg {W : G → ℝ} {Ω S : Finset G} (hW : ∀ k ∈ Ω, 0 ≤ W k)
+    (hSΩ : S ⊆ Ω) (α : ℝ) :
+    lowerDil W Ω S α = ∑ k ∈ Ω, W k - (1 / 2 + α) * ∑ s ∈ S, W s := by
+  unfold lowerDil
+  rw [sum_max_zero_of_nonneg (fun k hk => hW k (Finset.sdiff_subset hk)),
+    sum_max_zero_of_nonneg (fun k hk => hW k (hSΩ hk)),
+    ← Finset.sum_sdiff hSΩ (f := W)]
+  ring
+
+omit [AddCommGroup G] in
+/-- With nonnegative weights, a bias above the lower bound is nonnegative. -/
+theorem bias_nonneg_of_lower_le (op : Op) {α : ℝ} (hα' : α ≤ 1 / 2) {W : G → ℝ}
+    {Ω S : Finset G} (hW : ∀ k ∈ Ω, 0 ≤ W k) (hSΩ : S ⊆ Ω) (hS : S.Nonempty) {b : ℝ}
+    (hL : lower op W Ω S hS α ≤ b) : 0 ≤ b := by
+  cases op
+  · exact le_trans (lowerDil_nonneg hα' W Ω S) hL
+  · obtain ⟨j, hj, hjmin⟩ := Finset.exists_mem_eq_inf' hS W
+    have h1 : W j ≤ ∑ k ∈ Ω, W k := Finset.single_le_sum hW (hSΩ hj)
+    have h2 : 0 ≤ W j := hW j (hSΩ hj)
+    simp only [lower, lowerEro] at hL
+    rw [upperDil_of_nonneg hW, hjmin] at hL
+    nlinarith
+
+omit [AddCommGroup G] in
+/-- With nonnegative weights, a bias below the upper bound is at most the sum of the weights. -/
+theorem bias_le_sum_of_le_upper (op : Op) {α : ℝ} (hα' : α ≤ 1 / 2) {W : G → ℝ}
+    {Ω S : Finset G} (hW : ∀ k ∈ Ω, 0 ≤ W k) (hSΩ : S ⊆ Ω) (hS : S.Nonempty) {b : ℝ}
+    (hU : b ≤ upper op W Ω S hS α) : b ≤ ∑ k ∈ Ω, W k := by
+  cases op
+  · obtain ⟨j, hj, hjmin⟩ := Finset.exists_mem_eq_inf' hS W
+    have h1 : W j ≤ ∑ k ∈ Ω, W k := Finset.single_le_sum hW (hSΩ hj)
+    have h2 : 0 ≤ W j := hW j (hSΩ hj)
+    simp only [upper] at hU
+    rw [upperDil_of_nonneg hW, hjmin] at hU
+    nlinarith
+  · have := lowerDil_nonneg hα' W Ω S (α := α)
+    simp only [upper, upperEro] at hU
+    linarith
+
+omit [AddCommGroup G] in
+/-- Dilation by `S ≠ Ω`: an activated bias is at most `∑ W - min W`. -/
+theorem bias_le_sum_sub_inf_of_activated_dil {α : ℝ} (hα' : α ≤ 1 / 2)
+    {W : G → ℝ} {Ω S : Finset G} (hW : ∀ k ∈ Ω, 0 ≤ W k) (hSΩ : S ⊆ Ω) (hS : S.Nonempty)
+    (hne : S ≠ Ω) {b : ℝ} (hU : b ≤ upper Op.dil W Ω S hS α) :
+    b ≤ ∑ k ∈ Ω, W k - Ω.inf' (hS.mono hSΩ) W := by
+  obtain ⟨k, hkΩ, hkS⟩ := Finset.exists_of_ssubset (Finset.ssubset_iff_subset_ne.2 ⟨hSΩ, hne⟩)
+  obtain ⟨j, hj, hjmin⟩ := Finset.exists_mem_eq_inf' hS W
+  have hjk : j ≠ k := fun h => hkS (h ▸ hj)
+  have h2 : 0 ≤ W j := hW j (hSΩ hj)
+  have h3 : W j + W k ≤ ∑ i ∈ Ω, W i := by
+    have := Finset.sum_le_sum_of_subset_of_nonneg (f := W) (s := {j, k}) (t := Ω)
+      (by intro x hx; rcases Finset.mem_insert.1 hx with rfl | hx
+          · exact hSΩ hj
+          · rw [Finset.mem_singleton.1 hx]; exact hkΩ)
+      (fun i hi _ => hW i hi)
+    rwa [Finset.sum_pair hjk] at this
+  have h4 : Ω.inf' (hS.mono hSΩ) W ≤ W k := Finset.inf'_le W hkΩ
+  simp only [upper] at hU
+  rw [upperDil_of_nonneg hW, hjmin] at hU
+  nlinarith
+
+omit [AddCommGroup G] in
+/-- Erosion by `S ≠ Ω`: an activated bias is at most `∑ W - min W`. -/
+theorem bias_le_sum_sub_inf_of_activated_ero {α : ℝ} (hα' : α ≤ 1 / 2)
+    {W : G → ℝ} {Ω S : Finset G} (hW : ∀ k ∈ Ω, 0 ≤ W k) (hSΩ : S ⊆ Ω) (hS : S.Nonempty)
+    (hne : S ≠ Ω) {b : ℝ} (hU : b ≤ upper Op.ero W Ω S hS α) :
+    b ≤ ∑ k ∈ Ω, W k - Ω.inf' (hS.mono hSΩ) W := by
+  obtain ⟨k, hkΩ, hkS⟩ := Finset.exists_of_ssubset (Finset.ssubset_iff_subset_ne.2 ⟨hSΩ, hne⟩)
+  have hk : k ∈ Ω \ S := Finset.mem_sdiff.2 ⟨hkΩ, hkS⟩
+  have h1 : Ω.inf' (hS.mono hSΩ) W ≤ W k := Finset.inf'_le W hkΩ
+  have h2 : max (W k) 0 = W k := max_eq_left (hW k hkΩ)
+  have h3 : max (W k) 0 ≤ ∑ j ∈ Ω \ S, max (W j) 0 :=
+    Finset.single_le_sum (f := fun j => max (W j) 0) (fun _ _ => le_max_right _ _) hk
+  have h4 : 0 ≤ ∑ s ∈ S, max (W s) 0 := Finset.sum_nonneg fun _ _ => le_max_right _ _
+  have h5 : 0 ≤ (1 / 2 - α) * ∑ s ∈ S, max (W s) 0 := mul_nonneg (by linarith) h4
+  simp only [upper, upperEro, lowerDil] at hU
+  linarith
+
+omit [AddCommGroup G] in
+/-- Bounds of the dilation by the whole support, nonnegative weights. -/
+theorem lower_dil_full {W : G → ℝ} {Ω : Finset G} (hW : ∀ k ∈ Ω, 0 ≤ W k) (hΩ : Ω.Nonempty)
+    (α : ℝ) : lower Op.dil W Ω Ω hΩ α = (1 / 2 - α) * ∑ k ∈ Ω, W k := by
+  simp only [lower, lowerDil, Finset.sdiff_self, Finset.sum_empty, zero_add]
+  rw [sum_max_zero_of_nonneg hW]
+
+omit [AddCommGroup G] in
+theorem upper_dil_full {W : G → ℝ} {Ω : Finset G} (hW : ∀ k ∈ Ω, 0 ≤ W k) (hΩ : Ω.Nonempty)
+    (α : ℝ) : upper Op.dil W Ω Ω hΩ α = (1 / 2 + α) * Ω.inf' hΩ W :=
+  upperDil_of_nonneg hW hΩ α
+
+omit [AddCommGroup G] in
+/-- Bounds of the erosion by the whole support, nonnegative weights. -/
+theorem lower_ero_full {W : G → ℝ} {Ω : Finset G} (hW : ∀ k ∈ Ω, 0 ≤ W k) (hΩ : Ω.Nonempty)
+    (α : ℝ) : lower Op.ero W Ω Ω hΩ α = ∑ k ∈ Ω, W k - (1 / 2 + α) * Ω.inf' hΩ W := by
+  simp only [lower, lowerEro]
+  rw [upperDil_of_nonneg hW]
+
+omit [AddCommGroup G] in
+theorem upper_ero_full {W : G → ℝ} {Ω : Finset G} (hW : ∀ k ∈ Ω, 0 ≤ W k) (hΩ : Ω.Nonempty)
+    (α : ℝ) : upper Op.ero W Ω Ω hΩ α = (1 / 2 + α) * ∑ k ∈ Ω, W k := by
+  simp only [upper, upperEro, lowerDil, Finset.sdiff_self, Finset.sum_empty, zero_add]
+  rw [sum_max_zero_of_nonneg hW]
+  ring
+
+omit [AddCommGroup G] in
+/-- Symmetric interval, dilation: with positive weights, if the activation interval of the
+dilation by `S` is nonempty, it contains a bias in `[min W / 2, ∑ W - min W / 2]`. -/
+theorem exists_activated_dil_mem_symInterval {α : ℝ} (hα : 0 < α)
+    {W : G → ℝ} {Ω S : Finset G} (hW : ∀ k ∈ Ω, 0 < W k) (hSΩ : S ⊆ Ω) (hS : S.Nonempty)
+    (hLU : lower Op.dil W Ω S hS α < upper Op.dil W Ω S hS α) :
+    ∃ b : ℝ, lower Op.dil W Ω S hS α ≤ b ∧ b < upper Op.dil W Ω S hS α ∧
+      Ω.inf' (hS.mono hSΩ) W / 2 ≤ b ∧ b ≤ ∑ k ∈ Ω, W k - Ω.inf' (hS.mono hSΩ) W / 2 := by
+  have hW' : ∀ k ∈ Ω, 0 ≤ W k := fun k hk => (hW k hk).le
+  obtain ⟨j, hj, hjmin⟩ := Finset.exists_mem_eq_inf' hS W
+  have hmpos : 0 < Ω.inf' (hS.mono hSΩ) W := (Finset.lt_inf'_iff _).2 hW
+  have hmle : Ω.inf' (hS.mono hSΩ) W ≤ S.inf' hS W := Finset.inf'_mono W hSΩ hS
+  have hjs : W j ≤ ∑ s ∈ S, W s := Finset.single_le_sum (fun i hi => hW' i (hSΩ hi)) hj
+  have hjΩ : W j ≤ ∑ s ∈ Ω, W s := Finset.single_le_sum hW' (hSΩ hj)
+  have hup : upper Op.dil W Ω S hS α = (1 / 2 + α) * S.inf' hS W := upperDil_of_nonneg hW' hS α
+  have hlo : lower Op.dil W Ω S hS α = ∑ k ∈ Ω, W k - (1 / 2 + α) * ∑ s ∈ S, W s :=
+    lowerDil_of_nonneg hW' hSΩ α
+  set m := Ω.inf' (hS.mono hSΩ) W with hm
+  refine ⟨max (lower Op.dil W Ω S hS α) (m / 2), le_max_left _ _, ?_, le_max_right _ _, ?_⟩
+  · refine max_lt hLU ?_
+    rw [hup]
+    nlinarith
+  · refine max_le ?_ ?_
+    · rw [hlo]
+      rw [hjmin] at hmle
+      nlinarith
+    · rw [hjmin] at hmle
+      linarith
+
+omit [AddCommGroup G] in
+/-- Symmetric interval, erosion (large threshold). -/
+theorem exists_activated_ero_mem_symInterval {α : ℝ} (hα : 0 < α)
+    {W : G → ℝ} {Ω S : Finset G} (hW : ∀ k ∈ Ω, 0 < W k) (hSΩ : S ⊆ Ω) (hS : S.Nonempty)
+    (hLU : lower Op.ero W Ω S hS α < upper Op.ero W Ω S hS α) :
+    ∃ b : ℝ, lower Op.ero W Ω S hS α < b ∧ b ≤ upper Op.ero W Ω S hS α ∧
+      Ω.inf' (hS.mono hSΩ) W / 2 ≤ b ∧ b ≤ ∑ k ∈ Ω, W k - Ω.inf' (hS.mono hSΩ) W / 2 := by
+  simp only [lower, upper, lowerEro, upperEro] at hLU ⊢
+  obtain ⟨b, h1, h2, h3, h4⟩ := exists_activated_dil_mem_symInterval hα hW hSΩ hS
+    (by simp only [lower, upper]; linarith)
+  simp only [lower, upper] at h1 h2
+  refine ⟨∑ k ∈ Ω, W k - b, by linarith, by linarith, by linarith, by linarith⟩
 
 end Bimonn

@@ -75,8 +75,10 @@ descent. Chapter 5 is not started.
 
 ## Differences with the manuscript found while formalizing
 
-The Lean statements below are machine-checked (counterexamples in `Bimonn/Errata.lean`). How to
-amend the manuscript accordingly is under review by the author.
+The Lean statements below are machine-checked (counterexamples in `Bimonn/Errata.lean`). They
+concern the manuscript as defended (final PDF of July 2024), whose numbering is used throughout
+this repository. The author has reviewed and accepted them, and they are corrected in the LaTeX
+source of the manuscript since 5 December 2026.
 
 * Equation (4.31): the closed form printed for `U⊖` is not `∑ W - L⊕` when `α < 1/2`. The
   correct closed form is `(1/2 + α) ∑_{s ∈ S} [W s]₊ + ∑_{k ∈ Ω} [W k]₋` (`upperEro_eq`).
@@ -99,7 +101,13 @@ amend the manuscript accordingly is under review by the author.
 * Proposition 4.12: an activated bias can be below the smallest weight, for a dilation by the
   whole support (`activated_full_dilation_bias_lt_min`). Consequence: with a bias kept above
   the smallest weight (projected reparametrizations), the dilation by the whole support is
-  never activated (`not_activated_full_dilation_of_inf_le`).
+  never activated (`not_activated_full_dilation_of_inf_le`). The corrected manuscript adds a
+  proposition, proved here: an activated bias satisfies `0 ≤ b ≤ ∑ W` in every case and
+  `min W ≤ b ≤ ∑ W - min W` when `S ≠ Ω` (`bias_nonneg_of_lower_le`,
+  `bias_le_sum_of_le_upper`, `bias_le_sum_sub_inf_of_activated_dil`,
+  `bias_le_sum_sub_inf_of_activated_ero`), and the symmetric interval
+  `[min W / 2, ∑ W - min W / 2]` meets every nonempty activation interval
+  (`exists_activated_dil_mem_symInterval`, `exists_activated_ero_mem_symInterval`).
 * Corollary 4.2: the commutation `(χ(I) > 1/2) = X_I ⋄ S` needs `L⋄ ≤ b < U⋄` when `p > 0`
   and `L⋄ < b ≤ U⋄` when `p < 0` (then it gives the complement). The output is almost binary
   with a positive parameter when `L⋄ < b < U⋄`.
