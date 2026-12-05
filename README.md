@@ -118,7 +118,8 @@ source of the manuscript since 5 December 2026.
   and `L⋄ < b ≤ U⋄` when `p < 0` (then it gives the complement). The output is almost binary
   with a positive parameter when `L⋄ < b < U⋄`.
 
-Differences in chapter 5, found on 5 December 2026 and not yet reviewed by the author:
+Differences in chapter 5, found on 5 December 2026. The first one is accepted by the author and
+corrected in the source of the manuscript; the second one is not yet reviewed:
 
 * Proposition 5.1 (Linear Check) writes `S = (W > τ⋄)` for both operations. This holds for
   the dilation with `L⊕ ≤ b < U⊕` (`linear_check_dil_strict`). For the erosion with
