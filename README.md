@@ -64,7 +64,9 @@ Proposition 5.3 (the closed set of activated parameters is nonempty, closed and 
 weights in the unit cube) is in `Bimonn/ActivatedMeasure.lean`, on top of two analysis lemmas in
 `Bimonn/SimplexVolume.lean`, and Proposition 5.4 (projecting nonnegative weights on the activated
 set gives nonnegative weights, and reduces to linear constraints) is in
-`Bimonn/ProjectionActivated.lean`. Existence and uniqueness of the projection are not formalized.
+`Bimonn/ProjectionActivated.lean`, and Proposition 5.5 (the closest activated set is found among
+the sets made of the largest target weights) is in `Bimonn/ProjectionThreshold.lean`. Existence
+and uniqueness of the projection are not formalized.
 
 ## Modelling choices
 
@@ -119,7 +121,7 @@ source of the manuscript since 5 December 2026.
   with a positive parameter when `L⋄ < b < U⋄`.
 
 Differences in chapter 5, found on 5 December 2026. The first one is accepted by the author and
-corrected in the source of the manuscript; the second one is not yet reviewed:
+corrected in the source of the manuscript; the other ones are not yet reviewed:
 
 * Proposition 5.1 (Linear Check) writes `S = (W > τ⋄)` for both operations. This holds for
   the dilation with `L⊕ ≤ b < U⊕` (`linear_check_dil_strict`). For the erosion with
@@ -135,6 +137,17 @@ corrected in the source of the manuscript; the second one is not yet reviewed:
   large they are not, since all of them contain `(0, 0)` (`zero_mem_activatedCube`); their
   intersection has measure zero (`volume_inter_activatedCube`), which is enough to add the
   measures.
+* Proposition 5.5 says that some minimizer `S` of the distance to the activated sets is a
+  thresholded set `S_k = {s | Ŵ s ≥ Ŵ k}`. This holds when the target weights are pairwise
+  different (`exists_thresholdSet_sqDist_le_of_injOn`, `exists_thresholdSet_isMin`). It fails
+  when two target weights are equal (`threshold_fails_with_ties`): with three weights equal to
+  `1` and a bias `3 / 2`, the only thresholded set is the whole support, and the erosion by two
+  positions is strictly closer. The statement that holds in every case: sort the positions by
+  decreasing target weight, ties broken by any rule; some prefix of that order is a minimizer
+  (`exists_thresholdSet_sqDist_le`, from the exchange statement `exists_topSet_sqDist_le`). In
+  the written proof, the step that concludes that the swapped set is also a minimizer needs one
+  more fact: in an activated point, a weight inside `S` is at least a weight outside `S`
+  (`weight_le_of_mem_activatedSet`, `weight_eq_of_isMin`).
 
 ## Numbering
 
@@ -182,6 +195,7 @@ Chapters other than chapter 4 keep their numbering.
 | `Bimonn/SimplexVolume.lean` | Two analysis lemmas for Proposition 5.2: the beta integral `∫₀¹ t^m (1 - t)^n dt = m! n! / (m + n + 1)!` and the volume `x^n / n!` of the corner simplex. |
 | `Bimonn/ActivatedMeasure.lean` | Chapter 5, Proposition 5.2: Lebesgue measure of the activated sets with weights in the unit cube, for one structuring element and for all of them. |
 | `Bimonn/ProjectionActivated.lean` | Chapter 5, Proposition 5.4: the closest activated point to nonnegative weights has nonnegative weights; equivalence with the problem with linear constraints. |
+| `Bimonn/ProjectionThreshold.lean` | Chapter 5, Proposition 5.5 and Lemma 5.1: an activated point can be rearranged, without moving away from the target, into one activated for a set made of the largest target weights; thresholded sets when the target weights are pairwise different; counterexample with equal weights. |
 | `Bimonn/NormalizedTanh.lean` | The normalized hyperbolic tangent is a smooth thresholding function. |
 | `Bimonn/Errata.lean` | Machine-checked counterexamples to details of the manuscript. |
 

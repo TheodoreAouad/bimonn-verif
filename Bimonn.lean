@@ -20,3 +20,4 @@ import Bimonn.ActivatedSet
 import Bimonn.SimplexVolume
 import Bimonn.ActivatedMeasure
 import Bimonn.ProjectionActivated
+import Bimonn.ProjectionThreshold
