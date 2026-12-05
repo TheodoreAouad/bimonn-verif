@@ -15,3 +15,4 @@ import Bimonn.Layers
 import Bimonn.Gradients
 import Bimonn.Projection
 import Bimonn.Initialization
+import Bimonn.LinearCheck

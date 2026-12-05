@@ -6,6 +6,7 @@ Authors: Théodore Aouad
 module
 
 public import Bimonn.Activation
+public import Bimonn.LinearCheck
 
 /-!
 # Errata of the manuscript, with machine-checked counterexamples
@@ -32,6 +33,9 @@ the smallest example: the grid `ℤ`, the weight support `Ω = {0}`, the structu
   (`Bimonn.bias_pos_of_activated`).
 * `activated_full_dilation_bias_lt_min`: Proposition 4.12 claims that an activated bias is at
   least the smallest weight; this fails for a dilation by the whole support.
+* `linear_check_ero_printed_fails`: Proposition 5.1 writes the strict threshold `W > τ⋄` for the
+  erosion too; with the strict activation inequality it is large, `W ≥ τ⊖`
+  (`Bimonn.linear_check_ero_strict`).
 
 ## Numbering
 
@@ -132,5 +136,19 @@ theorem activated_full_dilation_bias_lt_min :
   · norm_num [upper, upperDil, hmin]
   · simp
     norm_num
+
+/-- Proposition 5.1 as printed fails for the erosion: with `Ω = S = {0}`, `W = 1`, `α = 1/2`
+and `b = 0`, the pair is activated for the erosion (`L⊖ = 0 ≤ b < 1 = U⊖`), but the strict
+threshold `W > τ⊖ = 1` selects no weight. -/
+theorem linear_check_ero_printed_fails :
+    (lower Op.ero (fun _ : ℤ => (1 : ℝ)) {0} {0} (Finset.singleton_nonempty 0) (1 / 2) ≤ 0 ∧
+      (0 : ℝ) < upper Op.ero (fun _ : ℤ => (1 : ℝ)) {0} {0} (Finset.singleton_nonempty 0) (1 / 2)) ∧
+    ¬ (tauEro (fun _ : ℤ => (1 : ℝ)) {0} 0 (1 / 2) < 1) := by
+  have hmin : min (1 : ℝ) 0 = 0 := min_eq_right zero_le_one
+  have hmax : max (1 : ℝ) 0 = 1 := max_eq_left zero_le_one
+  refine ⟨⟨?_, ?_⟩, ?_⟩
+  · norm_num [lower, lowerEro, upperDil, hmin]
+  · norm_num [upper, upperEro, lowerDil, hmax]
+  · norm_num [tauEro, hmax]
 
 end Bimonn

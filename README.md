@@ -58,7 +58,7 @@ Chapter 4 is covered. What is left out of it, on purpose: the variance recurrenc
 initialization (it relies on a piecewise linear approximation of the threshold and on
 independence assumptions), a proof that the classical BiSE fails the duality hypothesis (only the
 structural identity `datasetLoss_dual` is proved), and optimizers other than plain gradient
-descent. Chapter 5 is not started.
+descent. Chapter 5 is started: Proposition 5.1 (Linear Check) is in `Bimonn/LinearCheck.lean`.
 
 ## Modelling choices
 
@@ -112,6 +112,15 @@ source of the manuscript since 5 December 2026.
   and `L⋄ < b ≤ U⋄` when `p < 0` (then it gives the complement). The output is almost binary
   with a positive parameter when `L⋄ < b < U⋄`.
 
+One more difference, in chapter 5, found on 5 December 2026 and not yet reviewed by the author:
+
+* Proposition 5.1 (Linear Check) writes `S = (W > τ⋄)` for both operations. This holds for
+  the dilation with `L⊕ ≤ b < U⊕` (`linear_check_dil_strict`). For the erosion with
+  `L⊖ ≤ b < U⊖` the threshold is large, `S = (W ≥ τ⊖)` (`linear_check_ero_strict`): at the
+  bound `b = L⊖` the strict threshold misses the smallest weight of `S`
+  (`linear_check_ero_printed_fails`). Strict and large thresholds are exchanged with the other
+  version of the activation inequality (`linear_check_dil_large`, `linear_check_ero_large`).
+
 ## Numbering
 
 Statement and equation numbers in this repository are those of the **defended manuscript**
@@ -130,7 +139,7 @@ proposition and four remarks in chapter 4, which shifts some numbers:
 | Remarks 4.9 to 4.13 | Remarks 4.13 to 4.17 |
 | (new remarks) | Remarks 4.6, 4.7, 4.9, 4.12 |
 | Equations up to (4.37) | unchanged |
-| Equations after (4.37) | shifted |
+| Later equations | may be shifted (new equations are inserted from the proof of Theorem 4.1 on) |
 
 Chapters other than chapter 4 keep their numbering.
 
@@ -153,6 +162,7 @@ Chapters other than chapter 4 keep their numbering.
 | `Bimonn/Projection.lean` | The projection step of the projected reparametrization. |
 | `Bimonn/Layers.lean` | LUI, BiSEL and BiMoNN; Propositions 4.13 to 4.16. |
 | `Bimonn/Initialization.lean` | The exact part of the initialization section. |
+| `Bimonn/LinearCheck.lean` | Chapter 5, Proposition 5.1: the structuring element is recovered by thresholding the weights. |
 | `Bimonn/NormalizedTanh.lean` | The normalized hyperbolic tangent is a smooth thresholding function. |
 | `Bimonn/Errata.lean` | Machine-checked counterexamples to details of the manuscript. |
 
