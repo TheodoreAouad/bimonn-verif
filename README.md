@@ -67,8 +67,10 @@ set gives nonnegative weights, and reduces to linear constraints) is in
 `Bimonn/ProjectionActivated.lean`, and Proposition 5.5 (the closest activated set is found among
 the sets made of the largest target weights) is in `Bimonn/ProjectionThreshold.lean`, and
 Propositions 5.6 and 5.7 (projection on the set of constant weights) are in
-`Bimonn/ProjectionConstant.lean`. Existence and uniqueness of the projection on the activated
-set are not formalized.
+`Bimonn/ProjectionConstant.lean`. The claim of Section 5.3.1 (two neurons in sequence can be
+activated for any two structuring elements) is in `Bimonn/Sequential.lean`. This covers the
+mathematical statements of chapter 5. Existence and uniqueness of the projection on the
+activated set, and the algorithms as programs, are not formalized.
 
 ## Modelling choices
 
@@ -122,8 +124,10 @@ source of the manuscript since 5 December 2026.
   and `L⋄ < b ≤ U⋄` when `p < 0` (then it gives the complement). The output is almost binary
   with a positive parameter when `L⋄ < b < U⋄`.
 
-Differences in chapter 5, found on 5 December 2026. The first one is accepted by the author and
-corrected in the source of the manuscript; the other ones are not yet reviewed:
+Differences in chapter 5, found on 5 December 2026. The one on the Linear Check is accepted by
+the author and corrected in the source of the manuscript. The points on Propositions 5.2 and
+5.6 do not change any result and are corrected in the source as well. The differences on
+Propositions 5.5 and 5.7 are not yet reviewed by the author:
 
 * Proposition 5.1 (Linear Check) writes `S = (W > τ⋄)` for both operations. This holds for
   the dilation with `L⊕ ≤ b < U⊕` (`linear_check_dil_strict`). For the erosion with
@@ -208,6 +212,7 @@ Chapters other than chapter 4 keep their numbering.
 | `Bimonn/ProjectionActivated.lean` | Chapter 5, Proposition 5.4: the closest activated point to nonnegative weights has nonnegative weights; equivalence with the problem with linear constraints. |
 | `Bimonn/ProjectionThreshold.lean` | Chapter 5, Proposition 5.5 and Lemma 5.1: an activated point can be rearranged, without moving away from the target, into one activated for a set made of the largest target weights; thresholded sets when the target weights are pairwise different; counterexample with equal weights. |
 | `Bimonn/ProjectionConstant.lean` | Chapter 5, Propositions 5.6 and 5.7, Lemmas 5.2 to 5.4: distance to the weights constant on `S`, and the best `S` is a thresholded set when the weights are nonnegative and not all zero. |
+| `Bimonn/Sequential.lean` | Chapter 5, Section 5.3.1, and the limit (4.129): the output parameter tends to `1/2` when the scaling factor grows, and for any two operations and structuring elements some sequence of two neurons computes their composition. |
 | `Bimonn/NormalizedTanh.lean` | The normalized hyperbolic tangent is a smooth thresholding function. |
 | `Bimonn/Errata.lean` | Machine-checked counterexamples to details of the manuscript. |
 

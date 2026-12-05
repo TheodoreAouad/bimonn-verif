@@ -22,3 +22,4 @@ import Bimonn.ActivatedMeasure
 import Bimonn.ProjectionActivated
 import Bimonn.ProjectionThreshold
 import Bimonn.ProjectionConstant
+import Bimonn.Sequential
