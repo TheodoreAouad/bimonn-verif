@@ -60,9 +60,11 @@ independence assumptions), a proof that the classical BiSE fails the duality hyp
 structural identity `datasetLoss_dual` is proved), and optimizers other than plain gradient
 descent. Chapter 5 is started: Proposition 5.1 (Linear Check) is in `Bimonn/LinearCheck.lean`,
 Proposition 5.3 (the closed set of activated parameters is nonempty, closed and convex) is in
-`Bimonn/ActivatedSet.lean`, and Proposition 5.2 (Lebesgue measure of the activated sets with
+`Bimonn/ActivatedSet.lean`, Proposition 5.2 (Lebesgue measure of the activated sets with
 weights in the unit cube) is in `Bimonn/ActivatedMeasure.lean`, on top of two analysis lemmas in
-`Bimonn/SimplexVolume.lean`.
+`Bimonn/SimplexVolume.lean`, and Proposition 5.4 (projecting nonnegative weights on the activated
+set gives nonnegative weights, and reduces to linear constraints) is in
+`Bimonn/ProjectionActivated.lean`. Existence and uniqueness of the projection are not formalized.
 
 ## Modelling choices
 
@@ -178,6 +180,7 @@ Chapters other than chapter 4 keep their numbering.
 | `Bimonn/ActivatedSet.lean` | Chapter 5, Proposition 5.3: the closed set of activated parameters is nonempty, closed and convex. |
 | `Bimonn/SimplexVolume.lean` | Two analysis lemmas for Proposition 5.2: the beta integral `∫₀¹ t^m (1 - t)^n dt = m! n! / (m + n + 1)!` and the volume `x^n / n!` of the corner simplex. |
 | `Bimonn/ActivatedMeasure.lean` | Chapter 5, Proposition 5.2: Lebesgue measure of the activated sets with weights in the unit cube, for one structuring element and for all of them. |
+| `Bimonn/ProjectionActivated.lean` | Chapter 5, Proposition 5.4: the closest activated point to nonnegative weights has nonnegative weights; equivalence with the problem with linear constraints. |
 | `Bimonn/NormalizedTanh.lean` | The normalized hyperbolic tangent is a smooth thresholding function. |
 | `Bimonn/Errata.lean` | Machine-checked counterexamples to details of the manuscript. |
 

@@ -19,3 +19,4 @@ import Bimonn.LinearCheck
 import Bimonn.ActivatedSet
 import Bimonn.SimplexVolume
 import Bimonn.ActivatedMeasure
+import Bimonn.ProjectionActivated
