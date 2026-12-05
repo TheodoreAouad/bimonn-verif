@@ -22,6 +22,12 @@ structuring element `S ⊆ Ω`.
 
 Notation: `[w]₊ = max w 0` and `[w]₋ = min w 0` (the negative part is nonpositive, as in the
 manuscript).
+
+## Numbering
+
+Statement numbers are those of the defended manuscript (final PDF, July 2024). The corrected
+source of the manuscript (December 2026) inserts one proposition and four remarks in chapter 4:
+see the section "Numbering" of the README for the correspondence.
 -/
 
 @[expose] public section

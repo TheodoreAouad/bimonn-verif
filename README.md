@@ -112,6 +112,28 @@ source of the manuscript since 5 December 2026.
   and `L⋄ < b ≤ U⋄` when `p < 0` (then it gives the complement). The output is almost binary
   with a positive parameter when `L⋄ < b < U⋄`.
 
+## Numbering
+
+Statement and equation numbers in this repository are those of the **defended manuscript**
+(final PDF, July 2024). The corrected source of the manuscript (December 2026) inserts one
+proposition and four remarks in chapter 4, which shifts some numbers:
+
+| Defended PDF (used here) | Corrected source |
+|---|---|
+| Theorem 4.1, Lemmas 4.1 to 4.4, Corollaries 4.1 to 4.3, Definitions 4.1 to 4.17 | unchanged |
+| Propositions 4.1 to 4.12 | unchanged |
+| (new: general bounds of an activated bias, symmetric interval) | Proposition 4.13 |
+| Propositions 4.13, 4.14, 4.15, 4.16, 4.17 | Propositions 4.14, 4.15, 4.16, 4.17, 4.18 |
+| Remarks 4.1 to 4.5 | unchanged |
+| Remark 4.6 | Remark 4.8 |
+| Remarks 4.7, 4.8 | Remarks 4.10, 4.11 |
+| Remarks 4.9 to 4.13 | Remarks 4.13 to 4.17 |
+| (new remarks) | Remarks 4.6, 4.7, 4.9, 4.12 |
+| Equations up to (4.37) | unchanged |
+| Equations after (4.37) | shifted |
+
+Chapters other than chapter 4 keep their numbering.
+
 ## Layout
 
 | File | Content |

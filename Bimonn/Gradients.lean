@@ -19,6 +19,12 @@ Sections 4.2.3 and 4.4 of the manuscript made rigorous: the derivatives of the o
 neuron with respect to its bias, its scaling factor and one weight; the loss of the dual
 training scenario (the complemented dataset); the relation between the bias gradients of the two
 scenarios; and the duality hypothesis for gradient descent: two mirrored runs stay mirrored.
+
+## Numbering
+
+Statement numbers are those of the defended manuscript (final PDF, July 2024). The corrected
+source of the manuscript (December 2026) inserts one proposition and four remarks in chapter 4:
+see the section "Numbering" of the README for the correspondence.
 -/
 
 @[expose] public section

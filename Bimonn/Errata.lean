@@ -32,6 +32,12 @@ the smallest example: the grid `ℤ`, the weight support `Ω = {0}`, the structu
   (`Bimonn.bias_pos_of_activated`).
 * `activated_full_dilation_bias_lt_min`: Proposition 4.12 claims that an activated bias is at
   least the smallest weight; this fails for a dilation by the whole support.
+
+## Numbering
+
+Statement numbers are those of the defended manuscript (final PDF, July 2024). The corrected
+source of the manuscript (December 2026) inserts one proposition and four remarks in chapter 4:
+see the section "Numbering" of the README for the correspondence.
 -/
 
 @[expose] public section

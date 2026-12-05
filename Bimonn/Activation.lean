@@ -23,6 +23,12 @@ Section 4.1.3 of the manuscript. Weights and bias `(W, b)` are *activated* for `
 * `thresholded_conv_dual`: Corollary 4.1 (the two thresholded convolutions are dual).
 * `exists_activated_iff`: Proposition 4.8 (when is the activated set nonempty), with a strict
   inequality; `zero_weights_closed_bounds` shows why one strict inequality is needed.
+
+## Numbering
+
+Statement numbers are those of the defended manuscript (final PDF, July 2024). The corrected
+source of the manuscript (December 2026) inserts one proposition and four remarks in chapter 4:
+see the section "Numbering" of the README for the correspondence.
 -/
 
 @[expose] public section

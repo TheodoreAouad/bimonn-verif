@@ -25,6 +25,12 @@ Basic objects of chapter 2 of the manuscript (Definitions 2.3 and 2.11).
 * The weights are a function `W : G → ℝ` together with a finite support `Ω : Finset G`
   (`Ω` is `Ω_S` in the manuscript). Only the values of `W` on `Ω` matter.
 * A structuring element is a finite set `S : Finset G`.
+
+## Numbering
+
+Statement numbers are those of the defended manuscript (final PDF, July 2024). The corrected
+source of the manuscript (December 2026) inserts one proposition and four remarks in chapter 4:
+see the section "Numbering" of the README for the correspondence.
 -/
 
 @[expose] public section

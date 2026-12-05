@@ -15,6 +15,12 @@ avoid the dead zone `]1/2 - α, 1/2 + α[`. Its associated binary image is `X_I 
 
 The range `0 < α ≤ 1/2` of the manuscript is not part of the definition: each statement asks
 for the bounds on `α` that it really uses.
+
+## Numbering
+
+Statement numbers are those of the defended manuscript (final PDF, July 2024). The corrected
+source of the manuscript (December 2026) inserts one proposition and four remarks in chapter 4:
+see the section "Numbering" of the README for the correspondence.
 -/
 
 @[expose] public section

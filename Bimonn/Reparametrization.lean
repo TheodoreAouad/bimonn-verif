@@ -27,6 +27,12 @@ the bounds of an activated bias in every case (`0 ≤ b ≤ ∑ W`; `min W ≤ b
 `S ≠ Ω`; the bounds of the dilation and of the erosion by the whole support), and the symmetric
 interval `[min W / 2, ∑ W - min W / 2]`, which meets every nonempty activation interval
 (`exists_activated_dil_mem_symInterval`, `exists_activated_ero_mem_symInterval`).
+
+## Numbering
+
+Statement numbers are those of the defended manuscript (final PDF, July 2024). The corrected
+source of the manuscript (December 2026) inserts one proposition and four remarks in chapter 4:
+see the section "Numbering" of the README for the correspondence.
 -/
 
 @[expose] public section

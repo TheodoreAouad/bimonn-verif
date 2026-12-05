@@ -16,6 +16,12 @@ sigmoid of Mathlib evaluated at `2 * x`, which gives all the properties of Defin
 
 This file imports a large part of the analysis library of Mathlib: it is kept apart so that
 the other files stay light.
+
+## Numbering
+
+Statement numbers are those of the defended manuscript (final PDF, July 2024). The corrected
+source of the manuscript (December 2026) inserts one proposition and four remarks in chapter 4:
+see the section "Numbering" of the README for the correspondence.
 -/
 
 @[expose] public section

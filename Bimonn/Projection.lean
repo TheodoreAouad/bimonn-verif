@@ -15,6 +15,12 @@ Definition 4.10 and Algorithm 1 of section 4.2.4 of the manuscript (projected re
 PR): after the gradient update, the bias `B = f⁺(β)` is projected on
 `C_b = [(w₁ + w₂)/2, ∑ W - w₁/2]` (with `w₁ ≤ w₂` the two smallest weights) and the parameter is
 set to `β = (f⁺)⁻¹(B)`.
+
+## Numbering
+
+Statement numbers are those of the defended manuscript (final PDF, July 2024). The corrected
+source of the manuscript (December 2026) inserts one proposition and four remarks in chapter 4:
+see the section "Numbering" of the README for the correspondence.
 -/
 
 @[expose] public section

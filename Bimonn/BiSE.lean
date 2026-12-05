@@ -29,6 +29,12 @@ Structuring Element neuron (Definition 4.3) and its almost binary output (Coroll
   non-decreasing): with a threshold function that is flat around `0`, Corollary 4.2 fails.
 * Almost everywhere differentiability is not part of the structure: no statement here needs it.
 * The reparametrization functions are left out: `W` and `b` stand for `𝒲(θ)` and `ℬ(β)`.
+
+## Numbering
+
+Statement numbers are those of the defended manuscript (final PDF, July 2024). The corrected
+source of the manuscript (December 2026) inserts one proposition and four remarks in chapter 4:
+see the section "Numbering" of the README for the correspondence.
 -/
 
 @[expose] public section

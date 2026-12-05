@@ -25,6 +25,12 @@ only if the bias lies between two explicit bounds.
 * `erosion_equiv_strict`, `erosion_equiv_large`: Theorem 4.1 for the erosion, by duality.
 * `morpho_equiv_strict`, `morpho_equiv_large`: both operators in one statement.
 * `activated_of_le`: Proposition 4.3 (with the direction corrected), as a corollary.
+
+## Numbering
+
+Statement numbers are those of the defended manuscript (final PDF, July 2024). The corrected
+source of the manuscript (December 2026) inserts one proposition and four remarks in chapter 4:
+see the section "Numbering" of the README for the correspondence.
 -/
 
 @[expose] public section

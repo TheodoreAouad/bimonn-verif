@@ -20,6 +20,12 @@ loss of the primal scenario with the bias `∑ W - b`.
 
 The gradient computations of the manuscript are not formalized here: only the algebraic
 identities they rest on.
+
+## Numbering
+
+Statement numbers are those of the defended manuscript (final PDF, July 2024). The corrected
+source of the manuscript (December 2026) inserts one proposition and four remarks in chapter 4:
+see the section "Numbering" of the README for the correspondence.
 -/
 
 @[expose] public section

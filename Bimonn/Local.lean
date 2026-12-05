@@ -19,6 +19,12 @@ This is Lemma 4.1 of the manuscript.
 
 * `sum_le_lower`, `upper_le_sum`: the sandwich, for both operators.
 * `local_equiv_strict`, `local_equiv_large`: the local form of Theorem 4.1.
+
+## Numbering
+
+Statement numbers are those of the defended manuscript (final PDF, July 2024). The corrected
+source of the manuscript (December 2026) inserts one proposition and four remarks in chapter 4:
+see the section "Numbering" of the README for the correspondence.
 -/
 
 @[expose] public section

@@ -27,6 +27,12 @@ LUI).
 * `Bisel.Activated.almostBinary_apply`: Proposition 4.15, with the explicit parameter
   `Bisel.Activated.outParam`.
 * `mapsAB_bimonn`: Proposition 4.16.
+
+## Numbering
+
+Statement numbers are those of the defended manuscript (final PDF, July 2024). The corrected
+source of the manuscript (December 2026) inserts one proposition and four remarks in chapter 4:
+see the section "Numbering" of the README for the correspondence.
 -/
 
 @[expose] public section
