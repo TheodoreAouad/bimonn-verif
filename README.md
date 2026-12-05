@@ -65,8 +65,10 @@ weights in the unit cube) is in `Bimonn/ActivatedMeasure.lean`, on top of two an
 `Bimonn/SimplexVolume.lean`, and Proposition 5.4 (projecting nonnegative weights on the activated
 set gives nonnegative weights, and reduces to linear constraints) is in
 `Bimonn/ProjectionActivated.lean`, and Proposition 5.5 (the closest activated set is found among
-the sets made of the largest target weights) is in `Bimonn/ProjectionThreshold.lean`. Existence
-and uniqueness of the projection are not formalized.
+the sets made of the largest target weights) is in `Bimonn/ProjectionThreshold.lean`, and
+Propositions 5.6 and 5.7 (projection on the set of constant weights) are in
+`Bimonn/ProjectionConstant.lean`. Existence and uniqueness of the projection on the activated
+set are not formalized.
 
 ## Modelling choices
 
@@ -148,6 +150,15 @@ corrected in the source of the manuscript; the other ones are not yet reviewed:
   the written proof, the step that concludes that the swapped set is also a minimizer needs one
   more fact: in an activated point, a weight inside `S` is at least a weight outside `S`
   (`weight_le_of_mem_activatedSet`, `weight_eq_of_isMin`).
+* Proposition 5.6: the closed form printed for `d(Ŵ, Ã_S)` is the squared distance
+  (`isLeast_sqDistConst`). Nonnegative weights are not needed: the sum of the weights on `S`
+  being nonnegative is enough, and when it is nonpositive the best constant is `0`
+  (`isLeast_sqDistConst_of_nonpos`).
+* Proposition 5.7 needs weights that are not all zero. Then a maximizer `S` of the objective
+  has all its weights strictly above the weights outside (`lt_of_isMax_constObj`), hence is a
+  thresholded set, ties included (`exists_eq_thresholdSet_of_isMax_constObj`). With zero weights
+  every set is a maximizer (`isMax_constObj_not_thresholdSet`). The strict inequality comes from
+  the strict version of Lemma 5.4 (`sqrt_add_sub_one_lt`).
 
 ## Numbering
 
@@ -196,6 +207,7 @@ Chapters other than chapter 4 keep their numbering.
 | `Bimonn/ActivatedMeasure.lean` | Chapter 5, Proposition 5.2: Lebesgue measure of the activated sets with weights in the unit cube, for one structuring element and for all of them. |
 | `Bimonn/ProjectionActivated.lean` | Chapter 5, Proposition 5.4: the closest activated point to nonnegative weights has nonnegative weights; equivalence with the problem with linear constraints. |
 | `Bimonn/ProjectionThreshold.lean` | Chapter 5, Proposition 5.5 and Lemma 5.1: an activated point can be rearranged, without moving away from the target, into one activated for a set made of the largest target weights; thresholded sets when the target weights are pairwise different; counterexample with equal weights. |
+| `Bimonn/ProjectionConstant.lean` | Chapter 5, Propositions 5.6 and 5.7, Lemmas 5.2 to 5.4: distance to the weights constant on `S`, and the best `S` is a thresholded set when the weights are nonnegative and not all zero. |
 | `Bimonn/NormalizedTanh.lean` | The normalized hyperbolic tangent is a smooth thresholding function. |
 | `Bimonn/Errata.lean` | Machine-checked counterexamples to details of the manuscript. |
 
