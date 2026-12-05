@@ -16,3 +16,4 @@ import Bimonn.Gradients
 import Bimonn.Projection
 import Bimonn.Initialization
 import Bimonn.LinearCheck
+import Bimonn.ActivatedSet

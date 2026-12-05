@@ -58,7 +58,9 @@ Chapter 4 is covered. What is left out of it, on purpose: the variance recurrenc
 initialization (it relies on a piecewise linear approximation of the threshold and on
 independence assumptions), a proof that the classical BiSE fails the duality hypothesis (only the
 structural identity `datasetLoss_dual` is proved), and optimizers other than plain gradient
-descent. Chapter 5 is started: Proposition 5.1 (Linear Check) is in `Bimonn/LinearCheck.lean`.
+descent. Chapter 5 is started: Proposition 5.1 (Linear Check) is in `Bimonn/LinearCheck.lean`,
+Proposition 5.3 (the closed set of activated parameters is nonempty, closed and convex) is in
+`Bimonn/ActivatedSet.lean`.
 
 ## Modelling choices
 
@@ -163,6 +165,7 @@ Chapters other than chapter 4 keep their numbering.
 | `Bimonn/Layers.lean` | LUI, BiSEL and BiMoNN; Propositions 4.13 to 4.16. |
 | `Bimonn/Initialization.lean` | The exact part of the initialization section. |
 | `Bimonn/LinearCheck.lean` | Chapter 5, Proposition 5.1: the structuring element is recovered by thresholding the weights. |
+| `Bimonn/ActivatedSet.lean` | Chapter 5, Proposition 5.3: the closed set of activated parameters is nonempty, closed and convex. |
 | `Bimonn/NormalizedTanh.lean` | The normalized hyperbolic tangent is a smooth thresholding function. |
 | `Bimonn/Errata.lean` | Machine-checked counterexamples to details of the manuscript. |
 
