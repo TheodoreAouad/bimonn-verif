@@ -60,7 +60,9 @@ independence assumptions), a proof that the classical BiSE fails the duality hyp
 structural identity `datasetLoss_dual` is proved), and optimizers other than plain gradient
 descent. Chapter 5 is started: Proposition 5.1 (Linear Check) is in `Bimonn/LinearCheck.lean`,
 Proposition 5.3 (the closed set of activated parameters is nonempty, closed and convex) is in
-`Bimonn/ActivatedSet.lean`.
+`Bimonn/ActivatedSet.lean`, and Proposition 5.2 (Lebesgue measure of the activated sets with
+weights in the unit cube) is in `Bimonn/ActivatedMeasure.lean`, on top of two analysis lemmas in
+`Bimonn/SimplexVolume.lean`.
 
 ## Modelling choices
 
@@ -114,7 +116,7 @@ source of the manuscript since 5 December 2026.
   and `L⋄ < b ≤ U⋄` when `p < 0` (then it gives the complement). The output is almost binary
   with a positive parameter when `L⋄ < b < U⋄`.
 
-One more difference, in chapter 5, found on 5 December 2026 and not yet reviewed by the author:
+Differences in chapter 5, found on 5 December 2026 and not yet reviewed by the author:
 
 * Proposition 5.1 (Linear Check) writes `S = (W > τ⋄)` for both operations. This holds for
   the dilation with `L⊕ ≤ b < U⊕` (`linear_check_dil_strict`). For the erosion with
@@ -122,6 +124,14 @@ One more difference, in chapter 5, found on 5 December 2026 and not yet reviewed
   bound `b = L⊖` the strict threshold misses the smallest weight of `S`
   (`linear_check_ero_printed_fails`). Strict and large thresholds are exchanged with the other
   version of the activation inequality (`linear_check_dil_large`, `linear_check_ero_large`).
+* Proposition 5.2 (measure of activated sets): the statement is proved as printed
+  (`volume_activatedCube_beta`, `volume_activatedCubeAll`), with the closed forms
+  `|S|! / (|Ω| + 1)!` (`volume_activatedCube`) and `1 / (n + 1) * ∑_{j < n} 1 / j!`
+  (`volume_activatedCubeAll_eq`). Only one step of the written proof differs: it says that the
+  sets `A⊕,S₁` and `A⊕,S₂` are disjoint, by unicity of the activation. With both inequalities
+  large they are not, since all of them contain `(0, 0)` (`zero_mem_activatedCube`); their
+  intersection has measure zero (`volume_inter_activatedCube`), which is enough to add the
+  measures.
 
 ## Numbering
 
@@ -166,6 +176,8 @@ Chapters other than chapter 4 keep their numbering.
 | `Bimonn/Initialization.lean` | The exact part of the initialization section. |
 | `Bimonn/LinearCheck.lean` | Chapter 5, Proposition 5.1: the structuring element is recovered by thresholding the weights. |
 | `Bimonn/ActivatedSet.lean` | Chapter 5, Proposition 5.3: the closed set of activated parameters is nonempty, closed and convex. |
+| `Bimonn/SimplexVolume.lean` | Two analysis lemmas for Proposition 5.2: the beta integral `∫₀¹ t^m (1 - t)^n dt = m! n! / (m + n + 1)!` and the volume `x^n / n!` of the corner simplex. |
+| `Bimonn/ActivatedMeasure.lean` | Chapter 5, Proposition 5.2: Lebesgue measure of the activated sets with weights in the unit cube, for one structuring element and for all of them. |
 | `Bimonn/NormalizedTanh.lean` | The normalized hyperbolic tangent is a smooth thresholding function. |
 | `Bimonn/Errata.lean` | Machine-checked counterexamples to details of the manuscript. |
 
